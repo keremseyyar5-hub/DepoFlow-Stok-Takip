@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>DepoFlow | Stok Takip Sistemi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">D</div>
+        <div><strong>DepoFlow</strong><span>STOK YÖNETİMİ</span></div>
+      </div>
+      <div class="workspace-label">ÇALIŞMA ALANI</div>
+      <nav class="main-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Genel Bakış</button>
+        <button class="nav-item" data-view="products"><span class="nav-icon">▤</span> Ürünler <span class="nav-count" id="navProductCount">0</span></button>
+        <button class="nav-item" data-view="movements"><span class="nav-icon">⇄</span> Stok Hareketleri</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Kontrol sende.</strong>
+          <p>Stoklarını tek ekrandan takip et, hareketleri kolayca yönet.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">KS</div>
+          <div class="profile-info"><strong>Kerem Seyyar</strong><span>Yönetici</span></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menüyü aç">☰</button>
+        <div class="breadcrumb"><span>DepoFlow</span><b>/</b><strong id="breadcrumbCurrent">Genel Bakış</strong></div>
+        <div class="topbar-right"><span class="date-chip" id="todayLabel"></span><span class="status-dot"></span><span class="online-label">Sistem aktif</span></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="page-heading">
+          <div><p class="eyebrow">DEPO ÖZETİ</p><h1>Genel Bakış</h1><p class="page-subtitle">Stok durumunu ve son hareketlerini buradan takip edebilirsin.</p></div>
+          <button class="btn btn-primary" id="quickAddBtn"><span>＋</span> Yeni ürün ekle</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Toplam ürün çeşidi</span><span class="stat-icon violet">▤</span></div><div class="stat-value" id="statProducts">0</div><div class="stat-note">Kayıtlı farklı ürün</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Toplam stok adedi</span><span class="stat-icon blue">▦</span></div><div class="stat-value" id="statUnits">0</div><div class="stat-note">Depodaki toplam miktar</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Stok değeri</span><span class="stat-icon green">₺</span></div><div class="stat-value" id="statValue">₺0</div><div class="stat-note">Alış fiyatına göre yaklaşık</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Kritik stok</span><span class="stat-icon orange">!</span></div><div class="stat-value" id="statLow">0</div><div class="stat-note"><span class="warning-text">Minimum seviyenin altında</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel inventory-panel">
+            <div class="panel-heading"><div><h2>Ürün envanteri</h2><p>Depodaki ürünlerin güncel durumu</p></div><button class="text-button" data-go="products">Tümünü gör <span>→</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th>ÜRÜN</th><th>KATEGORİ</th><th>STOK</th><th>BİRİM FİYAT</th><th>DURUM</th></tr></thead><tbody id="overviewTableBody"></tbody></table></div>
+            <div class="empty-state hidden" id="overviewEmpty"><div class="empty-icon">▤</div><strong>Henüz ürün yok</strong><p>İlk ürününü ekleyerek envanterini oluşturmaya başla.</p><button class="btn btn-primary btn-small" data-open-add>＋ Ürün ekle</button></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Son hareketler</h2><p>En son yapılan stok işlemleri</p></div><button class="icon-button" data-go="movements" aria-label="Hareketleri gör">↗</button></div>
+            <div class="activity-list" id="recentActivity"></div>
+            <div class="empty-state compact hidden" id="activityEmpty"><div class="empty-icon">⇄</div><strong>Henüz hareket yok</strong><p>Stok giriş ve çıkışları burada listelenir.</p></div>
+          </section>
+        </div>
+        <div class="tip-banner"><div class="tip-symbol">✦</div><div><strong>Küçük bir ipucu</strong><p>Ürünler bölümünden stok giriş veya çıkışı yapabilir, kritik seviyeye düşen ürünleri kolayca görebilirsin.</p></div></div>
+      </section>
+
+      <section class="view" id="productsView">
+        <div class="page-heading"><div><p class="eyebrow">ENVANTER YÖNETİMİ</p><h1>Ürünler</h1><p class="page-subtitle">Ürünlerini ekle, düzenle ve stok seviyelerini yönet.</p></div><button class="btn btn-primary" id="addProductBtn"><span>＋</span> Yeni ürün ekle</button></div>
+        <section class="panel full-panel">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Ürün adı veya kodu ara..." autocomplete="off"></div><select id="categoryFilter" aria-label="Kategori filtrele"><option value="all">Tüm kategoriler</option></select><select id="statusFilter" aria-label="Durum filtrele"><option value="all">Tüm durumlar</option><option value="normal">Normal stok</option><option value="low">Kritik stok</option><option value="out">Stokta yok</option></select><button class="btn btn-outline" id="exportProductsBtn">↓ <span>CSV indir</span></button></div>
+          <div class="table-wrap"><table class="products-table"><thead><tr><th>ÜRÜN BİLGİSİ</th><th>KATEGORİ</th><th>STOK MİKTARI</th><th>MİN. STOK</th><th>BİRİM FİYAT</th><th>DURUM</th><th>İŞLEMLER</th></tr></thead><tbody id="productsTableBody"></tbody></table></div>
+          <div class="table-footer"><span id="productResultCount">0 ürün gösteriliyor</span><span>Veriler bu tarayıcıda saklanır.</span></div>
+          <div class="empty-state hidden" id="productsEmpty"><div class="empty-icon">⌕</div><strong>Ürün bulunamadı</strong><p>Arama veya filtre kriterlerini değiştirebilirsin.</p><button class="text-button" id="clearFiltersBtn">Filtreleri temizle</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="movementsView">
+        <div class="page-heading"><div><p class="eyebrow">İŞLEM GEÇMİŞİ</p><h1>Stok Hareketleri</h1><p class="page-subtitle">Depoya yapılan giriş ve çıkış işlemlerini incele.</p></div><button class="btn btn-outline" id="exportMovementsBtn">↓ <span>Hareketleri indir</span></button></div>
+        <section class="panel full-panel">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="movementSearch" type="search" placeholder="Ürün veya işlem ara..." autocomplete="off"></div><select id="movementTypeFilter" aria-label="Hareket türü"><option value="all">Tüm hareketler</option><option value="in">Stok girişi</option><option value="out">Stok çıkışı</option><option value="new">İlk kayıt</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>İŞLEM</th><th>ÜRÜN</th><th>İŞLEM TÜRÜ</th><th>MİKTAR</th><th>TARİH</th><th>AÇIKLAMA</th></tr></thead><tbody id="movementsTableBody"></tbody></table></div>
+          <div class="table-footer"><span id="movementResultCount">0 hareket</span><span>En yeni işlemler üstte gösterilir.</span></div>
+          <div class="empty-state hidden" id="movementsEmpty"><div class="empty-icon">⇄</div><strong>Hareket bulunamadı</strong><p>Henüz stok hareketi kaydedilmemiş veya aramanla eşleşen kayıt yok.</p></div>
+        </section>
+      </section>
+      <footer class="app-footer"><span>© 2026 DepoFlow</span><span>Basit, düzenli, kontrol altında.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal"><div class="modal-header"><div><p class="eyebrow">ENVANTERE KAYIT</p><h2 id="productModalTitle">Yeni ürün ekle</h2></div><button class="close-button" data-close-modal aria-label="Kapat">×</button></div>
+      <form id="productForm"><input type="hidden" id="editProductId"><div class="form-grid">
+        <label class="field full"><span>Ürün adı <i>*</i></span><input id="productName" maxlength="70" placeholder="Örn. Kablosuz mouse" required></label>
+        <label class="field"><span>Ürün kodu</span><input id="productCode" maxlength="24" placeholder="Örn. ELK-001"></label>
+        <label class="field"><span>Kategori <i>*</i></span><input id="productCategory" maxlength="35" list="categoryOptions" placeholder="Örn. Elektronik" required><datalist id="categoryOptions"><option value="Elektronik"><option value="Ofis"><option value="Aksesuar"><option value="Kırtasiye"><option value="Diğer"></datalist></label>
+        <label class="field"><span>Stok miktarı <i>*</i></span><input id="productStock" type="number" min="0" max="1000000" step="1" placeholder="0" required></label>
+        <label class="field"><span>Minimum stok seviyesi <i>*</i></span><input id="productMinimum" type="number" min="0" max="1000000" step="1" placeholder="5" required></label>
+        <label class="field"><span>Birim alış fiyatı (₺) <i>*</i></span><input id="productPrice" type="number" min="0" max="100000000" step="0.01" placeholder="0,00" required></label>
+        <label class="field"><span>Tedarikçi</span><input id="productSupplier" maxlength="60" placeholder="Tedarikçi adı (opsiyonel)"></label>
+      </div><div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Vazgeç</button><button type="submit" class="btn btn-primary">Kaydet</button></div></form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="movementModal" role="dialog" aria-modal="true" aria-labelledby="movementModalTitle">
+    <div class="modal small-modal"><div class="modal-header"><div><p class="eyebrow">STOK İŞLEMİ</p><h2 id="movementModalTitle">Stok hareketi</h2></div><button class="close-button" data-close-modal aria-label="Kapat">×</button></div>
+      <form id="movementForm"><input type="hidden" id="movementProductId"><div class="selected-product" id="selectedProductInfo"></div><div class="field"><span>İşlem türü <i>*</i></span><div class="segmented"><label><input type="radio" name="movementType" value="in" checked><span>＋ Stok girişi</span></label><label><input type="radio" name="movementType" value="out"><span>− Stok çıkışı</span></label></div></div><label class="field"><span>Miktar <i>*</i></span><input id="movementQuantity" type="number" min="1" max="1000000" step="1" placeholder="İşlem miktarı" required></label><label class="field"><span>Açıklama</span><input id="movementNote" maxlength="100" placeholder="Örn. Yeni ürün teslimatı"></label><div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Vazgeç</button><button type="submit" class="btn btn-primary">İşlemi kaydet</button></div></form>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
